@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa da Colômbia</title>
+
+</head>
+
+<body>
+
+    <h1>Mapa da Colômbia</h1>
+
+    <!-- coloque aqui uma imagem da colombia -->
+    <img src="colombia.svg" alt="Mapa da Colômbia" usemap="#colombia">
+
+    <map name="colombia">
+
+
+        <!-- GUAINÍA -->
+    <area 
+        shape="poly"
+        coords="486,286,503,280,507,272,522,268,531,266,548,266,558,261,573,261,583,270,571,283,578,285,588,293,591,299,595,312,591,314,587,304,581,297,577,297,566,304,563,302,555,299,558,304,559,305,514,304,508,300,512,295,502,294,491,290,484,287,491,287,489,285"
+        href="#"
+        alt="Guainía"
+        class="estado"
+        data-titulo="Guainía"
+        data-texto="Guainía é uma região da Colômbia conhecida pelas florestas e rios amazônicos.">
+
+        <!-- BOGOTÁ -->
+        <area 
+            shape="poly"
+            coords="320,260,340,250,355,270,345,290,320,285,310,270"
+            href="#"
+            alt="Bogotá"
+            class="estado"
+            data-titulo="Bogotá"
+            data-texto="Bogotá é a capital da Colômbia.">
+
+        <!-- AMAZONAS -->
+        <area 
+            shape="poly"
+            href="#"
+            alt="Amazonas"
+            class="estado"
+            data-titulo="Amazonas"
+            data-texto="Amazonas é a maior região da Colômbia e possui grande parte da floresta amazônica.">
+
+        <!-- VALLE DEL CAUCA -->
+        <area 
+            shape="poly"
+            href="#"
+            alt="Valle del Cauca"
+            class="estado"
+            data-titulo="Valle del Cauca"
+            data-texto="Valle del Cauca é conhecido pela cidade de Cali.">
+
+        <!-- ATLÁNTICO -->
+        <area 
+            shape="poly"
+            href="#"
+            alt="Atlántico"
+            class="estado"
+            data-titulo="Atlántico"
+            data-texto="Atlántico possui belas praias caribenhas.">
+
+    </map>
+
+    <dialog id="minhaModal">
+
+        <h2 id="tituloModal"></h2>
+
+        <p id="textoModal"></p>
+
+        <button class="bt-fechar" id="fecharModal">
+            Fechar
+        </button>
+
+    </dialog>
+
+    <script>
+
+        const modal = document.getElementById("minhaModal");
+        const fechar = document.getElementById("fecharModal");
+
+        const titulo = document.getElementById("tituloModal");
+        const texto = document.getElementById("textoModal");
+
+        const estados = document.querySelectorAll(".estado");
+
+        estados.forEach(function(estado){
+
+            estado.addEventListener("click", function(event){
+
+                event.preventDefault();
+
+                titulo.textContent = this.dataset.titulo;
+                texto.textContent = this.dataset.texto;
+
+                modal.showModal();
+
+            });
+
+        });
+
+        fechar.addEventListener("click", function(){
+
+            modal.close();
+
+        });
+
+    </script>
+
+</body>
+</html>

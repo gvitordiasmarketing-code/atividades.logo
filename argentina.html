@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa da Argentina</title>
+
+</head>
+
+<body>
+
+    <h1>Mapa da Argentina</h1>
+
+    <img src="argentina.svg" alt="Mapa da Argentina" usemap="#argentina">
+
+    <map name="argentina">
+
+        <!-- BUENOS AIRES -->
+        <area 
+            shape="poly"
+            coords="346,281,373,278,387,262,394,263,397,258,426,273,425,285,445,299,441,309,447,319,451,319,452,325,451,335,438,351,429,358,402,367,386,371,372,371,369,371,363,367,364,375,368,380,365,390,364,392,364,397,366,402,363,406,358,408,351,407,346,403,346,279"
+            href="#"
+            alt="Buenos Aires"
+            class="estado"
+            data-titulo="Buenos Aires"
+            data-texto="Buenos Aires é a capital e maior cidade da Argentina.">
+
+        <!-- CÓRDOBA -->
+        <area 
+            shape="poly"
+            coords="364,199,356,201,356,193,350,190,318,185,316,195,309,198,303,212,304,230,311,238,317,241,316,254,314,258,318,293,345,293,346,279,367,225,366,225"
+            href="#"
+            alt="Córdoba"
+            class="estado"
+            data-titulo="Córdoba"
+            data-texto="Córdoba é um importante centro industrial e universitário.">
+
+        <!-- SANTA FÉ -->
+        <area 
+            shape="poly"
+            coords="354,278,371,251,366,233,370,210,365,202,373,156,421,155,419,174,408,185,408,201,406,212,401,221,396,226,389,233,390,253,396,258,398,257,397,258"
+            alt="Santa Fé"
+            class="estado"
+            data-titulo="Santa Fé"
+            data-texto="Santa Fé é uma das províncias mais produtivas da Argentina.">
+
+    </map>
+
+    <dialog id="minhaModal">
+
+        <h2 id="tituloModal"></h2>
+
+        <p id="textoModal"></p>
+
+        <button class="bt-fechar" id="fecharModal">
+            Fechar
+        </button>
+
+    </dialog>
+
+    <script>
+
+        const modal = document.getElementById("minhaModal");
+        const fechar = document.getElementById("fecharModal");
+
+        const titulo = document.getElementById("tituloModal");
+        const texto = document.getElementById("textoModal");
+
+        const estados = document.querySelectorAll(".estado");
+
+        estados.forEach(function(estado){
+
+            estado.addEventListener("click", function(event){
+
+                event.preventDefault();
+
+                titulo.textContent = this.dataset.titulo;
+                texto.textContent = this.dataset.texto;
+
+                modal.showModal();
+
+            });
+
+        });
+
+        fechar.addEventListener("click", function(){
+
+            modal.close();
+
+        });
+
+    </script>
+
+</body>
+</html>

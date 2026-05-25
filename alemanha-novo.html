@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa da Alemanha</title>
+</head>
+
+<body>
+
+    <h1>Mapa da Alemanha</h1>
+
+    <img src="" alt="Mapa da Alemanha" usemap="#alemanha">
+
+    <map name="">
+
+
+        <!-- BADEN-WÜRTTEMBERG -->
+        <area 
+            shape="poly"
+            oords="141,516,173,466,186,442,198,451,226,433,252,453,264,494,273,507,268,517,252,527,249,533,256,576,252,587,218,588,204,576,174,579,155,588,125,587,132,546,152,508,184,448" 
+            href="#"
+            alt="Baden-Württemberg"
+            class="estado"
+            data-titulo="Baden-Württemberg"
+            data-texto="Baden-Württemberg é um centro industrial e tecnológico da Alemanha."
+
+            data-texto="Saxônia fica no leste da Alemanha e possui forte tradição cultural e histórica.">
+
+    </map>
+
+    <dialog id="minhaModal">
+
+        <h2 id="tituloModal"></h2>
+
+        <p id="textoModal"></p>
+
+        <button id="fecharModal">
+            Fechar
+        </button>
+
+    </dialog>
+
+    <script>
+
+        const modal = document.getElementById("minhaModal");
+        const fechar = document.getElementById("fecharModal");
+
+        const titulo = document.getElementById("tituloModal");
+        const texto = document.getElementById("textoModal");
+
+        const estados = document.querySelectorAll(".estado");
+
+        estados.forEach(function(estado){
+
+            estado.addEventListener("click", function(event){
+
+                event.preventDefault();
+
+                titulo.textContent = this.dataset.titulo;
+                texto.textContent = this.dataset.texto;
+
+                modal.showModal();
+
+            });
+
+        });
+
+        fechar.addEventListener("click", function(){
+            modal.close();
+        });
+
+    </script>
+
+</body>
+</html>

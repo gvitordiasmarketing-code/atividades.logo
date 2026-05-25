@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa dos Estados Unidos</title>
+</head>
+
+<body>
+
+    <h1>Mapa dos Estados Unidos</h1>
+
+    <img src="eua.svg" alt="Mapa dos Estados Unidos" usemap="#usa">
+
+    <map name="usa">
+
+        <!-- CALIFÓRNIA -->
+        <area 
+            shape="poly"
+            href="#"
+            alt="Califórnia"
+            class="estado"
+            data-titulo="Califórnia"
+            data-texto="A Califórnia é um dos estados mais populosos dos EUA, famosa por Hollywood e tecnologia no Vale do Silício.">
+
+        <!-- TEXAS -->
+        <area 
+            shape="poly"
+            href="#"
+            alt="Texas"
+            class="estado"
+            data-titulo="Texas"
+            data-texto="O Texas é o segundo maior estado dos EUA, conhecido por petróleo, pecuária e forte economia.">
+
+        <!-- FLÓRIDA -->
+        <area 
+            shape="poly"
+            href="#"
+            alt="Flórida"
+            class="estado"
+            data-titulo="Flórida"
+            data-texto="A Flórida é famosa por suas praias, turismo e o parque Walt Disney World.">
+
+        <!-- NOVA YORK -->
+        <area 
+            shape="poly"
+            href="#"
+            alt="Nova York"
+            class="estado"
+            data-titulo="Nova York"
+            data-texto="Nova York é um centro financeiro global, conhecida por Wall Street e a cidade de Nova York.">
+
+    </map>
+
+    <dialog id="minhaModal">
+
+        <h2 id="tituloModal"></h2>
+
+        <p id="textoModal"></p>
+
+        <button id="fecharModal">
+            Fechar
+        </button>
+
+    </dialog>
+
+    <script>
+
+        const modal = document.getElementById("minhaModal");
+        const fechar = document.getElementById("fecharModal");
+
+        const titulo = document.getElementById("tituloModal");
+        const texto = document.getElementById("textoModal");
+
+        const estados = document.querySelectorAll(".estado");
+
+        estados.forEach(function(estado){
+
+            estado.addEventListener("click", function(event){
+
+                event.preventDefault();
+
+                titulo.textContent = this.dataset.titulo;
+                texto.textContent = this.dataset.texto;
+
+                modal.showModal();
+
+            });
+
+        });
+
+        fechar.addEventListener("click", function(){
+            modal.close();
+        });
+
+    </script>
+
+</body>
+</html>

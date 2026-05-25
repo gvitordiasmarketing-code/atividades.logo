@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Climático</title>
+
+</head>
+
+<body>
+
+    <h1>Mapa do Brasil</h1>
+
+    <img src="mapa.svg" alt="Mapa do Brasil" usemap="#brasil">
+
+    <map name="brasil">
+
+        <!-- MINAS GERAIS -->
+        <area 
+            shape="poly" 
+            coords="333,345,317,343,310,312,269,311,276,296,288,295,293,291,308,294,305,290,304,284,308,278,311,277,310,267,325,258,333,259,350,250,355,257,369,260,372,270,378,269,382,272,388,270,396,276,396,283,388,287,384,292,373,310,367,321,364,326,361,332,357,336,346,332,337,340,331,346"
+            href="#"
+            alt="Minas Gerais"
+            class="estado"
+            data-titulo="Minas Gerais"
+            data-texto="O melhor estado do Brasil zé!">
+
+        <!-- SÃO PAULO -->
+        <area 
+            shape="poly"
+            coords="303,370,302,368,313,359,327,357,332,352,336,348,319,341,317,340,311,314,271,313,263,318,260,324,250,341,265,342,273,345,281,345,285,355,294,360,298,366,302,369,295,364,291,360"
+            href="#"
+            alt="São Paulo"
+            class="estado"
+            data-titulo="São Paulo"
+            data-texto="São Paulo é o maior centro econômico do Brasil.">
+
+        <!-- RIO DE JANEIRO -->
+        <area 
+            shape="poly"
+            coords="359,335,366,323,382,331,377,337,373,338,370,339,369,348,363,349,357,347,353,346,339,347,331,348,329,346,342,337,345,336,351,335,358,335,359,334,366,324"
+            href="#"
+            alt="Rio de Janeiro"
+            class="estado"
+            data-titulo="Rio de Janeiro"
+            data-texto="Rio de Janeiro continua lindo.">
+
+        <!-- BAHIA -->
+        <area 
+            shape="poly"
+            coords="388,288,401,297,402,281,405,270,406,263,405,255,405,249,404,243,415,237,422,235,426,221,413,207,417,200,408,198,399,198,394,195,380,195,377,203,378,206,367,204,363,210,362,216,355,217,350,216,346,214,342,213,334,212,332,211,324,215,330,220,330,226,330,230,329,234,326,237,327,247,331,248,327,257,334,258,340,256,349,252,355,258,363,258,369,264,371,267,378,268,381,270,385,270,395,274,398,280,393,285,391,287,390,288"
+            href="#"
+            alt="Bahia"
+            class="estado"
+            data-titulo="Bahia"
+            data-texto="Bahia possui cultura rica, carnaval e lindas praias.">
+
+    </map>
+
+    <dialog id="minhaModal">
+
+        <h2 id="tituloModal"></h2>
+
+        <p id="textoModal"></p>
+
+        <button class="bt-fechar" id="fecharModal">
+            Fechar
+        </button>
+
+    </dialog>
+
+    <script>
+
+        const modal = document.getElementById("minhaModal");
+        const fechar = document.getElementById("fecharModal");
+
+        const titulo = document.getElementById("tituloModal");
+        const texto = document.getElementById("textoModal");
+
+        const estados = document.querySelectorAll(".estado");
+
+        estados.forEach(function(estado){
+
+            estado.addEventListener("click", function(event){
+
+                event.preventDefault();
+
+                titulo.textContent = this.dataset.titulo;
+                texto.textContent = this.dataset.texto;
+
+                modal.showModal();
+
+            });
+
+        });
+
+        fechar.addEventListener("click", function(){
+
+            modal.close();
+
+        });
+
+    </script>
+
+</body>
+</html>

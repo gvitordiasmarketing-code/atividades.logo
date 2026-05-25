@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cadastro</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff512f,#ff6b35,#ffb347);
+}
+
+.container{
+    width:950px;
+    height:550px;
+    display:flex;
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+/* Área da logo */''
+
+.logo-area{
+    width:50%;
+    background:#fafafa;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.logo-area img{
+    width:280px;
+    max-width:80%;
+}
+
+/* Área do formulário */
+
+.form-area{
+    width:50%;
+    background:linear-gradient(180deg,#ff5e00,#ff2d55);
+    padding:50px 40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.form-area h1{
+    color:white;
+    font-size:55px;
+    margin-bottom:40px;
+    text-align:center;
+}
+
+/* Inputs */
+
+.input-box{
+    position:relative;
+    margin-bottom:22px;
+}
+
+.input-box i{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#999;
+}
+
+.input-box input{
+    width:100%;
+    height:55px;
+    border:none;
+    outline:none;
+    border-radius:40px;
+    padding-left:50px;
+    font-size:16px;
+}
+
+/* Botões */
+
+.buttons{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.btn-cadastrar{
+    padding:14px 35px;
+    border:none;
+    border-radius:40px;
+    background:#ffd54f;
+    color:#333;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-login{
+    padding:14px 35px;
+    background:transparent;
+    border:2px solid white;
+    border-radius:40px;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-cadastrar:hover,
+.btn-login:hover{
+    transform:translateY(-3px);
+}
+
+.btn-login:hover{
+    background:white;
+    color:#ff2d55;
+}
+
+/* Responsivo */
+
+@media(max-width:768px){
+
+    .container{
+        flex-direction:column;
+        height:auto;
+        width:95%;
+    }
+
+    .logo-area,
+    .form-area{
+        width:100%;
+    }
+
+    .logo-area{
+        padding:30px;
+    }
+
+    .form-area h1{
+        font-size:40px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Área da Logo -->
+    <div class="logo-area">
+        <img src="logo.svg" alt="Logo">
+    </div>
+
+    <!-- Formulário -->
+    <div class="form-area">
+
+        <h1>Bem Vindo!</h1>
+
+        <form>
+
+            <div class="input-box">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" placeholder="Nome">
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" placeholder="E-mail">
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" placeholder="Senha">
+            </div>
+
+            <div class="buttons">
+                <button class="btn-cadastrar" type="submit">
+                    Cadastrar
+                </button>
+
+                <button class="btn-login" type="button">
+                    Login
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+</div>
+
+        <!-- SCRIPT DO LOGIN -->
+    <script>
+    function entrar() {
+
+    let usuario = document.getElementById("usuario").value;
+    let email = document.getElementById("email").value;
+    let senha = document.getElementById("senha").value;
+
+    // LOGIN FIXO
+    let usuarioCorreto = "gabriel";
+    let emailCorreto = "logo@gmail.com";
+    let senhaCorreta = "12345";
+
+    if(usuario === usuarioCorreto && email === emailCorreto && senha === senhaCorreta) {
+        window.location.href = "home.html";
+    } else {
+        alert("❌ Usuário, email ou senha incorretos!");
+    }
+}
+</script>
+
+
+
+</body>
+</html>

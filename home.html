@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Geoclimático</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    display:flex;
+    height:100vh;
+    overflow:hidden;
+    background:#eef4f9;
+}
+
+/* MENU LATERAL */
+
+.menu-lateral{
+    width:280px;
+    height:100%;
+    position:fixed;
+    left:0;
+    top:0;
+    background:linear-gradient(180deg,#0b2545,#134074,#1d4e89);
+    padding-top:30px;
+    box-shadow:5px 0 20px rgba(0,0,0,.25);
+}
+
+.logo{
+    text-align:center;
+    color:#fff;
+    margin-bottom:35px;
+}
+
+.logo h2{
+    font-size:24px;
+}
+
+.logo p{
+    font-size:13px;
+    opacity:.8;
+}
+
+.menu-lateral a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:16px 30px;
+    font-size:18px;
+    transition:.3s;
+    border-left:4px solid transparent;
+}
+
+.menu-lateral a:hover{
+    background:rgba(255,255,255,.12);
+    border-left:4px solid #4cc9f0;
+    padding-left:40px;
+}
+
+/* CONTEÚDO */
+
+.conteudo-principal{
+    margin-left:280px;
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(
+    rgba(11,37,69,.55),
+    rgba(11,37,69,.55)),
+    url("img/mapa mundi.jpg");
+
+    background-size:cover;
+    background-position:center;
+}
+
+/* CAIXA CENTRAL */
+
+.boas-vindas{
+    max-width:700px;
+    padding:40px;
+    text-align:center;
+
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:18px;
+
+    color:white;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+}
+
+.boas-vindas h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.boas-vindas p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+/* BOTÃO */
+
+.btn-home{
+    display:inline-block;
+    text-decoration:none;
+    padding:14px 28px;
+    border-radius:8px;
+    color:white;
+    font-weight:600;
+
+    background:linear-gradient(90deg,#168aad,#34a0a4);
+
+    transition:.3s;
+}
+
+.btn-home:hover{
+    transform:translateY(-3px);
+    box-shadow:0 6px 15px rgba(0,0,0,.3);
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+    .menu-lateral{
+        width:220px;
+    }
+
+    .conteudo-principal{
+        margin-left:220px;
+    }
+
+    .boas-vindas{
+        margin:20px;
+    }
+
+    .boas-vindas h1{
+        font-size:30px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="menu-lateral">
+
+    <div class="logo">
+        <h2>🌎 GeoClimate</h2>
+        <p>Monitoramento Climático Global</p>
+    </div>
+
+    <a href="Brasil.html"> Brasil</a>
+    <a href="colombia.html"> Colômbia</a>
+    <a href="argentina.html"> Argentina</a>
+    <a href="uruguai.html"> Uruguai </a>
+
+</div>
+
+<div class="conteudo-principal">
+
+    <div class="boas-vindas">
+
+        <h1>Portal Geoclimático Mundial</h1>
+
+        <p>
+            Explore informações geográficas, ambientais e climáticas
+            de diferentes regiões do mundo através de mapas interativos.
+            Visualize características territoriais, indicadores
+            meteorológicos e dados relevantes para estudos,
+            pesquisas e monitoramento ambiental.
+        </p>
+
+        <a href="index.html" class="btn-home">
+            Acessar Plataforma
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

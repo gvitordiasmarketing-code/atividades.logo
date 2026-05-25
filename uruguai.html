@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa do Uruguai</title>
+</head>
+
+<body>
+
+    <h1>Mapa do Uruguai</h1>
+
+    <img src="uruguai-novo.svg" alt="Mapa do Uruguai" usemap="#uruguai">
+
+    <map name="uruguai">
+
+        <!-- MONTEVIDÉU -->
+        <area 
+            shape="poly"
+            coords="100,669,155,661,174,665,199,682,231,707,262,713,266,728,280,730,293,731,304,727,331,713,336,712,373,721,376,786,167,784,158,755,100,672"
+            href="#"
+            alt="Montevidéu"
+            class="estado"
+            data-titulo="Montevidéu"
+            data-texto="Montevidéu é a capital do Uruguai e principal centro econômico e cultural do país.">
+           
+        <!-- CANELONES -->
+        <area 
+            shape="poly"
+            href="#"
+            alt="Canelones"
+            class="estado"
+            data-titulo="Canelones"
+            data-texto="Canelones é um dos departamentos mais populosos, localizado ao redor da capital."
+            coords="346,627,366,688,372,716,372,715,340,710,316,716,298,727,299,709,292,702,283,709,274,699,261,697,252,682,263,669,259,656,261,648,278,647,285,649,298,636,311,630,326,633,345,626">
+        <!-- SALTO -->
+        <area 
+            shape="poly"
+            href="#"
+            alt="Salto"
+            class="estado"
+            data-titulo="Salto"
+            data-texto="Salto é conhecido por suas águas termais e forte produção agrícola."
+            coords="104,124,145,149,182,172,192,165,225,165,253,141,293,160,303,171,293,188,283,190,285,199,281,211,266,233,263,250,267,269,257,274,251,285,208,270,179,277,158,270,135,260,123,253,89,225,72,227,89,178,92,164,87,153,103,140,102,123" >
+
+        <!-- MALDONADO -->
+        <area 
+            shape="poly"
+            href="#"
+            alt="Maldonado"
+            class="estado"
+            data-titulo="Maldonado"
+            data-texto="Maldonado abriga a famosa cidade de Punta del Este, destino turístico internacional."
+             coords="473,589,468,712,416,739,408,727,389,730,373,714,363,693,377,686,401,672,411,663,421,660,437,639,438,623,444,612,450,607,461,603,468,599,474,593,474,590">
+    </map>
+
+    <dialog id="minhaModal">
+
+        <h2 id="tituloModal"></h2>
+
+        <p id="textoModal"></p>
+
+        <button id="fecharModal">
+            Fechar
+        </button>
+
+    </dialog>
+
+    <script>
+
+        const modal = document.getElementById("minhaModal");
+        const fechar = document.getElementById("fecharModal");
+
+        const titulo = document.getElementById("tituloModal");
+        const texto = document.getElementById("textoModal");
+
+        const estados = document.querySelectorAll(".estado");
+
+        estados.forEach(function(estado){
+
+            estado.addEventListener("click", function(event){
+
+                event.preventDefault();
+
+                titulo.textContent = this.dataset.titulo;
+                texto.textContent = this.dataset.texto;
+
+                modal.showModal();
+
+            });
+
+        });
+
+        fechar.addEventListener("click", function(){
+            modal.close();
+        });
+
+    </script>
+
+</body>
+</html>
