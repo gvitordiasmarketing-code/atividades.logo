@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Climático</title>
+
+</head>
+
+<body>
+<body>
+
+    <button class="bt-voltar" onclick="history.back()">
+    ← Voltar
+    </button>
+
+    <h1>Mapa do México</h1>
+
+    <img src="mexico.svg" alt="Mapa do México" usemap="#mexico">
+
+    <map name="mexico">
+
+    <!-- JALISCO -->
+    <area
+        shape="poly"
+        href="#"
+        class="estado"
+        data-titulo="Jalisco"
+        data-texto="Jalisco é conhecido por ser o berço do mariachi e da tequila.">
+
+    <!-- CHIAPAS -->
+    <area
+        shape="poly"
+        href="#"
+        class="estado"
+        data-titulo="Chiapas"
+        data-texto="Chiapas possui rica herança maia, florestas tropicais e belas paisagens naturais.">
+
+    <!-- OAXACA -->
+    <area
+        shape="poly"
+        href="#"
+        class="estado"
+        data-titulo="Oaxaca"
+        data-texto="Oaxaca é famosa por sua gastronomia, cultura indígena e praias do Pacífico.">
+
+    <!-- SONORA -->
+    <area
+        shape="poly"
+        href="#"
+        class="estado"
+        data-titulo="Sonora"
+        data-texto="Sonora está localizado no norte do México e possui extensas áreas desérticas.">
+
+    </map>
+
+    <dialog id="minhaModal">
+
+        <h2 id="tituloModal"></h2>
+
+        <p id="textoModal"></p>
+
+        <button class="bt-fechar" id="fecharModal">
+            Fechar
+        </button>
+
+    </dialog>
+
+    <script>
+
+        const modal = document.getElementById("minhaModal");
+        const fechar = document.getElementById("fecharModal");
+
+        const titulo = document.getElementById("tituloModal");
+        const texto = document.getElementById("textoModal");
+
+        const estados = document.querySelectorAll(".estado");
+
+        estados.forEach(function(estado){
+
+            estado.addEventListener("click", function(event){
+
+                event.preventDefault();
+
+                titulo.textContent = this.dataset.titulo;
+                texto.textContent = this.dataset.texto;
+
+                modal.showModal();
+
+            });
+
+        });
+
+        fechar.addEventListener("click", function(){
+
+            modal.close();
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -8,6 +8,11 @@
 </head>
 
 <body>
+<body>
+
+     <button class="bt-voltar" onclick="history.back()">
+    ← Voltar
+    </button>
 
     <h1>Mapa do Brasil</h1>
 
@@ -19,21 +24,46 @@
         <area 
             shape="poly" 
             coords="333,345,317,343,310,312,269,311,276,296,288,295,293,291,308,294,305,290,304,284,308,278,311,277,310,267,325,258,333,259,350,250,355,257,369,260,372,270,378,269,382,272,388,270,396,276,396,283,388,287,384,292,373,310,367,321,364,326,361,332,357,336,346,332,337,340,331,346"
-            href="#"
-            alt="Minas Gerais"
-            class="estado"
-            data-titulo="Minas Gerais"
-            data-texto="O melhor estado do Brasil zé!">
+            href="#" 
+            alt="Estado de Minas Gerais"
+            id="mgabrirModal">
+     </map>
+     
 
-        <!-- SÃO PAULO -->
-        <area 
-            shape="poly"
-            coords="303,370,302,368,313,359,327,357,332,352,336,348,319,341,317,340,311,314,271,313,263,318,260,324,250,341,265,342,273,345,281,345,285,355,294,360,298,366,302,369,295,364,291,360"
-            href="#"
-            alt="São Paulo"
-            class="estado"
-            data-titulo="São Paulo"
-            data-texto="São Paulo é o maior centro econômico do Brasil.">
+    <dialog id="mgModal">
+        <h2>Estado de Minas Gerais</h2>
+        <table border='1' width='100%'>
+        <tr><th>Clima</th><td>Tropical de altitude</td></tr>
+        <tr><th>População</th><td> 21 milhões</td></tr>
+        <tr><th>Altitude</th><td>500 a 1.500 m</td></tr>
+        <tr><th>Vegetação</th><td>Cerrado e Mata Atlântica</td></tr>
+        </table>
+        <button class="bt-fechar" id="mgfecharModal">Fechar</button>
+    </dialog>
+
+    <map name="brasil">
+        <area
+        shape="poly"
+        coords="303,370,302,368,313,359,327,357,332,352,336,348,319,341,317,340,311,314,271,313,263,318,260,324,250,341,265,342,273,345,281,345,285,355,294,360,298,366,302,369,295,364,291,360"
+        href="#"
+        alt="Estado de São Paulo"
+        id="spabrirModal">
+    </map>
+
+    <dialog id="spModal">
+    <h2>Estado de São Paulo</h2>
+
+        <table border="1" width="100%">
+        <tr><th>Clima</th><td>Tropical e subtropical</td></tr>
+        <tr><th>População</th><td>≈ 46 milhões</td></tr>
+        <tr><th>Altitude</th><td>3 a 1.100 m</td></tr>
+        <tr><th>Vegetação</th><td>Mata Atlântica e Cerrado</td></tr>
+        </table>
+
+        <button class="bt-fechar" id="spfecharModal">Fechar</button>
+    </dialog>
+    
+  
 
         <!-- RIO DE JANEIRO -->
         <area 
@@ -57,50 +87,36 @@
 
     </map>
 
-    <dialog id="minhaModal">
 
-        <h2 id="tituloModal"></h2>
 
-        <p id="textoModal"></p>
+  <script>
+        const mgmodal = document.getElementById('mgModal');
+        const mgabrir = document.getElementById('mgabrirModal');
+        const mgfechar = document.getElementById('mgfecharModal');
 
-        <button class="bt-fechar" id="fecharModal">
-            Fechar
-        </button>
-
-    </dialog>
-
-    <script>
-
-        const modal = document.getElementById("minhaModal");
-        const fechar = document.getElementById("fecharModal");
-
-        const titulo = document.getElementById("tituloModal");
-        const texto = document.getElementById("textoModal");
-
-        const estados = document.querySelectorAll(".estado");
-
-        estados.forEach(function(estado){
-
-            estado.addEventListener("click", function(event){
-
-                event.preventDefault();
-
-                titulo.textContent = this.dataset.titulo;
-                texto.textContent = this.dataset.texto;
-
-                modal.showModal();
-
-            });
-
+        mgabrir.addEventListener('click', function(event){
+            event.preventDefault();
+            mgmodal.showModal();
+        });
+        
+        mgfechar.addEventListener('click', function(){
+            mgmodal.close();
         });
 
-        fechar.addEventListener("click", function(){
-
-            modal.close();
-
+        
+        modal.addEventListener('click', function(event){
+            const rect = modal.getBoundingClientRect();
+            if(
+                event.clientX < rect.left ||
+                event.clientX > rect.right ||
+                event.clientY < rect.top ||
+                event.clientY > rect.bottom
+            ){
+                modal.close();
+            }
         });
-
     </script>
+
 
 </body>
 </html>

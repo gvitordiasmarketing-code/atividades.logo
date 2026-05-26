@@ -18,6 +18,21 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     box-sizing:border-box;
     font-family: Arial, Helvetica, sans-serif;
 }
+.bt-voltar{
+    margin-bottom:20px;
+    border:none;
+    padding:12px 25px;
+    background:#dc2626;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+    font-size:15px;
+}
+
+.bt-voltar:hover{
+    background:#b91c1c;
+}
 
 body{
     min-height:100vh;
@@ -37,7 +52,6 @@ body{
     box-shadow:0 10px 30px rgba(0,0,0,.25);
 }
 
-/* Área da logo */''
 
 .logo-area{
     width:50%;
@@ -225,7 +239,7 @@ body{
     let senhaCorreta = "12345";
 
     if(usuario === usuarioCorreto && email === emailCorreto && senha === senhaCorreta) {
-        window.location.href = "home.html";
+        window.location.href = "index.html";
     } else {
         alert("❌ Usuário, email ou senha incorretos!");
     }
